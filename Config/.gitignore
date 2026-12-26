@@ -1,0 +1,5 @@
+# Keep developer-specific Team IDs, Bundle IDs, and signing plists untracked.
+MinkProxy.xcconfig
+ExportOptions-TestFlight.plist
+ExportOptions-AdHoc.plist
+ExportOptions-Sideload.plist

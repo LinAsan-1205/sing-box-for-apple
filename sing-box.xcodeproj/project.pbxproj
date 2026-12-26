@@ -10,6 +10,10 @@
 		3A017F922A4AB2E4009149FA /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 3A017F912A4AB2E4009149FA /* GRDB */; };
 		3A096F8F2A4ED3DE00D4A2ED /* Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3A096F862A4ED3DE00D4A2ED /* Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		3A2E87F22ED5A91100644195 /* Runestone in Frameworks */ = {isa = PBXBuildFile; productRef = 3A2E87F12ED5A91100644195 /* Runestone */; };
+		5A0000022FF5000100000001 /* MinkProxyCrypto in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000032FF5000100000001 /* MinkProxyCrypto */; };
+		5A0000022FF5000100000002 /* MinkProxyClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000032FF5000100000002 /* MinkProxyClient */; };
+		5A0000022FF5000100000003 /* MinkProxyUI in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000032FF5000100000003 /* MinkProxyUI */; };
+		5A0000022FF5000100000004 /* MinkProxyClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000032FF5000100000004 /* MinkProxyClient */; };
 		3A2E87FB2ED5ABDA00644195 /* TreeSitterJSON5Runestone in Frameworks */ = {isa = PBXBuildFile; productRef = 3A2E87FA2ED5ABDA00644195 /* TreeSitterJSON5Runestone */; };
 		3A3AA7FC2A4EFDAE002F78AB /* Library.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3AEC211D2A459B4700A63465 /* Library.framework */; };
 		3A3AA7FF2A4EFDB3002F78AB /* Library.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3AEC211D2A459B4700A63465 /* Library.framework */; };
@@ -777,6 +781,7 @@
 			files = (
 				3A3AA7FF2A4EFDB3002F78AB /* Library.framework in Frameworks */,
 				3A648D542A4EF4C700D95A12 /* NetworkExtension.framework in Frameworks */,
+				5A0000022FF5000100000004 /* MinkProxyClient in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -882,6 +887,9 @@
 				3A4EAD372A4FEC20005435B3 /* ApplicationLibrary.framework in Frameworks */,
 				3A2E87F22ED5A91100644195 /* Runestone in Frameworks */,
 				3A2E87FB2ED5ABDA00644195 /* TreeSitterJSON5Runestone in Frameworks */,
+				5A0000022FF5000100000001 /* MinkProxyCrypto in Frameworks */,
+				5A0000022FF5000100000002 /* MinkProxyClient in Frameworks */,
+				5A0000022FF5000100000003 /* MinkProxyUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1099,6 +1107,9 @@
 				3A76504B2A4F07F6003945C5 /* PBXTargetDependency */,
 			);
 			name = Extension;
+			packageProductDependencies = (
+				5A0000032FF5000100000004 /* MinkProxyClient */,
+			);
 			productName = Extension;
 			productReference = 3A096F862A4ED3DE00D4A2ED /* Extension.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -1379,6 +1390,9 @@
 			packageProductDependencies = (
 				3A2E87F12ED5A91100644195 /* Runestone */,
 				3A2E87FA2ED5ABDA00644195 /* TreeSitterJSON5Runestone */,
+				5A0000032FF5000100000001 /* MinkProxyCrypto */,
+				5A0000032FF5000100000002 /* MinkProxyClient */,
+				5A0000032FF5000100000003 /* MinkProxyUI */,
 			);
 			productName = SFI;
 			productReference = 3AEC20F32A459AB400A63465 /* sing-box.app */;
@@ -1675,6 +1689,7 @@
 				3A4A020B2B53E3DC004EFB87 /* XCRemoteSwiftPackageReference "qrcode" */,
 				3A2E87F02ED5A91100644195 /* XCLocalSwiftPackageReference "Frameworks/Runestone" */,
 				3A2E87F92ED5ABCF00644195 /* XCLocalSwiftPackageReference "Frameworks/TreeSitterJSON5" */,
+				5A0000012FF5000100000001 /* XCLocalSwiftPackageReference "MinkProxyExtension" */,
 				3ACE5E012EE1A91100644196 /* XCRemoteSwiftPackageReference "CodeEditSourceEditor" */,
 				3A4CA8CA2F75381F009C36CA /* XCRemoteSwiftPackageReference "swift-markdown-ui" */,
 				3A5AA1B82F7DB10900BA2A0D /* XCRemoteSwiftPackageReference "plcrashreporter" */,
@@ -4052,6 +4067,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Frameworks/TreeSitterJSON5;
 		};
+		5A0000012FF5000100000001 /* XCLocalSwiftPackageReference "MinkProxyExtension" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = MinkProxyExtension;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -4202,6 +4221,26 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 3AFE5E012FF1A00100C0FFE1 /* XCRemoteSwiftPackageReference "swift-perception" */;
 			productName = Perception;
+		};
+		5A0000032FF5000100000001 /* MinkProxyCrypto */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A0000012FF5000100000001 /* XCLocalSwiftPackageReference "MinkProxyExtension" */;
+			productName = MinkProxyCrypto;
+		};
+		5A0000032FF5000100000002 /* MinkProxyClient */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A0000012FF5000100000001 /* XCLocalSwiftPackageReference "MinkProxyExtension" */;
+			productName = MinkProxyClient;
+		};
+		5A0000032FF5000100000003 /* MinkProxyUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A0000012FF5000100000001 /* XCLocalSwiftPackageReference "MinkProxyExtension" */;
+			productName = MinkProxyUI;
+		};
+		5A0000032FF5000100000004 /* MinkProxyClient */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A0000012FF5000100000001 /* XCLocalSwiftPackageReference "MinkProxyExtension" */;
+			productName = MinkProxyClient;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

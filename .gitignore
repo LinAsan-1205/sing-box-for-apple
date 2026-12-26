@@ -1,5 +1,5 @@
 /.idea/
-/Libbox.xcframework/
+/Libbox.xcframework
 xcuserdata/
 .DS_Store
 /build/

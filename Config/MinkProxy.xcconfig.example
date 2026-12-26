@@ -1,0 +1,37 @@
+// MinkProxy iOS Build & Signing Configuration Template
+//
+// Usage:
+//   1. Copy this file to `apps/client-apple/Config/MinkProxy.xcconfig` (gitignored).
+//   2. Fill in your Apple Developer Team ID, Bundle ID, and App Group ID.
+//   3. Pass `-xcconfig Config/MinkProxy.xcconfig` to `xcodebuild` or assign it
+//      at the Xcode project level (never commit personal Team IDs or credentials).
+
+// Required: 10-character Apple Developer Team ID (e.g. A1B2C3D4E5).
+DEVELOPMENT_TEAM = YOUR_APPLE_TEAM_ID
+
+// Required: Reverse-DNS base identifier driving SFI + all app extensions in `sing-box.xcodeproj`.
+// Upstream targets expand:
+//   - SFI app:            $(BASE_PACKAGE_IDENTIFIER)
+//   - PacketTunnel ext:   $(BASE_PACKAGE_IDENTIFIER).extension
+//   - Widget / Intents:   $(BASE_PACKAGE_IDENTIFIER).widget / .intents
+BASE_PACKAGE_IDENTIFIER = com.example.minkproxy
+
+// Explicit aliases for CI scripts and MinkProxyExtension Info.plist keys.
+PRODUCT_BUNDLE_IDENTIFIER = $(BASE_PACKAGE_IDENTIFIER)
+PACKET_TUNNEL_BUNDLE_ID = $(BASE_PACKAGE_IDENTIFIER).extension
+
+// Required: Shared App Group registered in Apple Developer Portal for both
+// $(PRODUCT_BUNDLE_IDENTIFIER) and $(PACKET_TUNNEL_BUNDLE_ID).
+// Used for Keychain sharing, pre-fetched `.srs` rule-sets, and `sing-box` cache.db.
+APP_GROUP_ID = group.$(BASE_PACKAGE_IDENTIFIER)
+APP_GROUP_IDENTIFIER = $(APP_GROUP_ID)
+
+// Optional: Custom branding & default control-plane bootstrap values.
+MINKPROXY_APP_DISPLAY_NAME = MinkProxy
+MINKPROXY_DEFAULT_SERVER_URL = https:/$()/panel.example.com
+
+// Memory hardening for NEPacketTunnelProvider (Apple hard ceiling is 50 MiB).
+MINKPROXY_GOMEMLIMIT_MIB = 32
+
+// Signing defaults (set CODE_SIGN_STYLE = Manual for CI provisioning profile pinning).
+CODE_SIGN_STYLE = Automatic
